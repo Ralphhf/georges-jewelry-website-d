@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>George's Jewelry | Where Every Piece Tells Your Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --accent: #ff6b6b;
+            --black: #0a0a0a;
+            --gray: #f5f5f5;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            padding: 4rem 2rem 4rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            transform: translateX(-2rem);
+        }
+        
+        .hero-title span {
+            display: block;
+            color: var(--accent);
+            font-size: 0.7em;
+            transform: rotate(-2deg);
+            margin-left: 2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            max-width: 400px;
+        }
+        
+        .hero-badge {
+            position: absolute;
+            top: 4rem;
+            right: -2rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem 2rem;
+            transform: rotate(12deg);
+            font-weight: 700;
+            box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        .hero-image {
+            position: relative;
+            overflow: visible;
+        }
+        
+        .hero-image img {
+            width: 120%;
+            height: 100%;
+            object-fit: cover;
+            transform: translateX(-10%);
+            filter: brightness(0.8);
+        }
+        
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            mix-blend-mode: multiply;
+        }
+        
+        /* Marquee */
+        .marquee-section {
+            background: var(--black);
+            color: var(--white);
+            padding: 1.5rem 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        
+        .marquee-content span {
+            padding: 0 3rem;
+            position: relative;
+        }
+        
+        .marquee-content span::after {
+            content: '✦';
+            position: absolute;
+            right: 1rem;
+            color: var(--accent);
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Bento Grid */
+        .bento {
+            padding: 6rem 4rem;
+            background: var(--gray);
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .bento-item {
+            background: var(--white);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .bento-item:hover {
+            transform: translateY(-5px) rotate(0.5deg);
+            box-shadow: 20px 20px 0 rgba(255, 107, 107, 0.3);
+        }
+        
+        .bento-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        
+        .bento-item.tall {
+            grid-row: span 2;
+        }
+        
+        .bento-item.wide {
+            grid-column: span 2;
+        }
+        
+        .bento-item.accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+        
+        .bento-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 3rem;
+            font-weight: 700;
+            opacity: 0.1;
+        }
+        
+        .bento-stat {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--accent);
+        }
+        
+        /* Statement Section */
+        .statement {
+            padding: 8rem 4rem;
+            text-align: center;
+            background: var(--white);
+            position: relative;
+        }
+        
+        .statement::before {
+            content: '""';
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10rem;
+            color: var(--accent);
+            opacity: 0.1;
+        }
+        
+        .statement-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            max-width: 1000px;
+            margin: 0 auto;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        /* Gallery */
+        .gallery {
+            padding: 6rem 4rem;
+            background: var(--gray);
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .gallery-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            background: var(--white);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:nth-child(odd) {
+            transform: rotate(-1deg);
+        }
+        
+        .gallery-item:nth-child(even) {
+            transform: rotate(1deg);
+            margin-top: 2rem;
+        }
+        
+        .gallery-item:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-credits {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+            background: var(--white);
+            position: relative;
+        }
+        
+        .testimonials-container {
+            display: flex;
+            gap: 2rem;
+            padding: 0 4rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+        }
+        
+        .testimonial-card {
+            flex: 0 0 400px;
+            background: var(--gray);
+            padding: 3rem;
+            position: relative;
+            scroll-snap-align: start;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -1rem;
+            left: 2rem;
+            font-size: 6rem;
+            color: var(--accent);
+            opacity: 0.3;
+        }
+        
+        .testimonial-author {
+            margin-top: 2rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 6rem 4rem;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: var(--white);
+            transform: skewY(-3deg);
+        }
+        
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.5rem;
+        }
+        
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+        
+        form input,
+        form textarea {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 1rem;
+            color: var(--white);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        form button {
+            background: var(--accent);
+            border: none;
+            padding: 1rem 2rem;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,107,107,0.3);
+        }
+        
+        form button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        #formStatus {
+            text-align: center;
+            font-weight: 600;
+            padding: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+            
+            .hero-content {
+                padding: 3rem 2rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+                transform: none;
+            }
+            
+            .hero-badge {
+                position: static;
+                transform: none;
+                display: inline-block;
+                margin-top: 2rem;
+            }
+            
+            .hero-image {
+                height: 400px;
+            }
+            
+            .bento-grid {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+            
+            .bento-item.large,
+            .bento-item.wide {
+                grid-column: span 1;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .testimonials-container {
+                padding: 0 2rem;
+            }
+            
+            .testimonial-card {
+                flex: 0 0 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <span class="mono">GEORGE'S JEWELRY</span>
+            <h1 class="hero-title">
+                Where Every
+                <span>Piece Tells</span>
+                Your Story
+            </h1>
+            <p class="hero-subtitle">20 years of crafting memories in precious metals and stones</p>
+            <div class="hero-badge">20 YEARS</div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1613945408510-0be25b4ebe40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHw1N3x8bHV4dXJ5JTIwZGlhbW9uZCUyMGpld2VscnklMjBkYXJrJTIwYmFja2dyb3VuZCUyMGVsZWdhbnR8ZW58MHwwfHx8MTc2NDg2MTA5Nnww&ixlib=rb-4.1.0&q=80&w=1080" alt="Luxury Diamond Jewelry">
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee-section">
+        <div class="marquee-content">
+            <span>CUSTOM ENGAGEMENT RINGS</span>
+            <span>JEWELRY REPAIR</span>
+            <span>WATCH RESTORATION</span>
+            <span>PEARL RESTRINGING</span>
+            <span>APPRAISALS</span>
+            <span>CUSTOM ENGAGEMENT RINGS</span>
+            <span>JEWELRY REPAIR</span>
+            <span>WATCH RESTORATION</span>
+            <span>PEARL RESTRINGING</span>
+            <span>APPRAISALS</span>
+        </div>
+    </section>
+
+    <!-- Bento Grid -->
+    <section class="bento">
+        <div class="bento-grid fade-in">
+            <div class="bento-item large">
+                <span class="mono">01. ABOUT US</span>
+                <h2>Two Decades of Excellence</h2>
+                <p>From custom engagement rings to heirloom restorations, we've been New Brunswick's trusted jeweler since 2004.</p>
+                <div class="bento-number">01</div>
+            </div>
+            
+            <div class="bento-item accent">
+                <span class="mono" style="color: white;">EXPERIENCE</span>
+                <div class="bento-stat">20+</div>
+                <p>Years of craftsmanship</p>
+            </div>
+            
+            <div class="bento-item">
+                <span class="mono">02. SERVICE</span>
+                <h3>Custom Design</h3>
+                <p>Your vision, our expertise</p>
+            </div>
+            
+            <div class="bento-item wide">
+                <span class="mono">03. EXPERTISE</span>
+                <h3>Full Service Jewelry Care</h3>
+                <p>Repair • Restoration • Appraisals • Watch Service</p>
+                <div class="bento-number">03</div>
+            </div>
+            
+            <div class="bento-item">
+                <span class="mono">HAPPY CLIENTS</span>
+                <div class="bento-stat" style="font-size: 3rem;">1000+</div>
+            </div>
+            
+            <div class="bento-item accent">
+                <span class="mono" style="color: white;">04. LOCATION</span>
+                <p style="color: white;">118 French St<br>New Brunswick, NJ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statement -->
+    <section class="statement fade-in">
+        <h2 class="statement-text">Every piece we touch becomes part of your story — crafted with precision, restored with care, treasured for generations.</h2>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery">
+        <div class="gallery-header fade-in">
+            <span class="mono">05. OUR WORK</span>
+            <h2 class="gallery-title">Craftsmanship Gallery</h2>
+        </div>
+        <div class="gallery-grid fade-in">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1613945408026-6732d875e701?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxNXx8ZGlhbW9uZCUyMGVuZ2FnZW1lbnQlMjByaW5nJTIwY2xvc2V1cCUyMGJva2VofGVufDB8MHx8fDE3NjQ4NjEwOTd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Diamond Engagement Ring">
+                <div class="gallery-overlay">
+                    <h4>Custom Engagement Rings</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1725033796942-bd6100a5b838?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHw0fHxnb2xkJTIwbmVja2xhY2UlMjBqZXdlbHJ5JTIwcGhvdG9ncmFwaHl8ZW58MHwwfHx8MTc2NDgyNTUzN3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="Gold Necklace">
+                <div class="gallery-overlay">
+                    <h4>Fine Gold Jewelry</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1669623254608-47728bbdca33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMzB8fGx1eHVyeSUyMHdhdGNoJTIwdGltZXBpZWNlfGVufDB8MHx8fDE3NjQ4NjIxMTB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Luxury Watch">
+                <div class="gallery-overlay">
+                    <h4>Watch Restoration</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599029576074-2f79b6c25401?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMTZ8fHBlYXJsJTIwZWFycmluZ3MlMjBlbGVnYW50fGVufDB8MHx8fDE3NjQ4NjEwOTl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Pearl Earrings">
+                <div class="gallery-overlay">
+                    <h4>Pearl Restringing</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1603561596973-8166e9e089d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxNHx8Z2Vtc3RvbmUlMjByaW5nJTIwc2FwcGhpcmUlMjBydWJ5fGVufDB8MHx8fDE3NjQ4NjIxMTB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Gemstone Ring">
+                <div class="gallery-overlay">
+                    <h4>Precious Gemstones</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1674329042475-de1a95b4ca62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMDd8fGpld2VscnklMjBkaXNwbGF5JTIwdmVsdmV0JTIwbHV4dXJ5fGVufDB8MHx8fDE3NjQ4MjU1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry Display">
+                <div class="gallery-overlay">
+                    <h4>Curated Collections</h4>
+                </div>
+            </div>
+        </div>
+        <p class="gallery-credits mono">Photo credits: Sabrianna, Carmen Roman, Kent Lâm, Jonathan Borba, Nadiia Shevchenko</p>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="testimonials-header fade-in" style="text-align: center; margin-bottom: 3rem; padding: 0 4rem;">
+            <span class="mono">06. TESTIMONIALS</span>
+            <h2 style="font-size: 3rem; margin-top: 0.5rem;">Client Stories</h2>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <p>"George helped design my engagement ring and it exceeded all my expectations! He really listened to what I wanted and suggested details I never would have thought of. The craftsmanship is absolutely stunning."</p>
+                <p class="testimonial-author">— Maria Rodriguez</p>
+            </div>
+            <div class="testimonial-card">
+                <p>"Been going here for years. Fixed my grandfather's pocket watch when two other places said it couldn't be done. Fair prices and they actually care about their work."</p>
+                <p class="testimonial-author">— David Chen</p>
+            </div>
+            <div class="testimonial-card">
+                <p>"I needed my mother's vintage bracelet repaired for her 70th birthday and they had it looking brand new in just 3 days! George and his team are so knowledgeable and trustworthy. Won't go anywhere else."</p>
+                <p class="testimonial-author">— Jennifer Williams</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+        <div class="contact-content fade-in">
+            <div class="contact-header">
+                <span class="mono">07. GET IN TOUCH</span>
+                <h2 class="contact-title">Let's Create Something Beautiful</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h4>Visit Our Store</h4>
+                    <p>118 French St<br>New Brunswick, NJ 08901</p>
+                    
+                    <h4>Call Us</h4>
+                    <p>6317108938</p>
+                    
+                    <h4>Email</h4>
+                    <p>ralph_farah_2001@hotmail.com</p>
+                </div>
+                <div>
+                    <form id="contactForm">
+                        <input type="hidden" name="websiteId" value="b03957321c3b85b7d2fb2bdbc8171580">
+                        <input type="text" name="name" placeholder="Name" required>
+                        <input type="email" name="email" placeholder="Email" required>
+                        <input type="tel" name="phone" placeholder="Phone">
+                        <textarea name="message" placeholder="What's on your mind?" required rows="4"></textarea>
+                        <button type="submit">Let's Go →</button>
+                        <div id="formStatus"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="mono">GEORGE'S JEWELRY © 2024</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Where Every Piece Tells Your Story</p>
+    </footer>
+
+    <script>
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Sending...';try{const r=await fetch('https://no-website-finder.onrender.com/api/form-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({websiteId:e.target.querySelector('[name=websiteId]').value,name:e.target.querySelector('[name=name]').value,email:e.target.querySelector('[name=email]').value,phone:e.target.querySelector('[name=phone]').value,message:e.target.querySelector('[name=message]').value})});const d=await r.json();document.getElementById('formStatus').textContent=d.success?'✓ Sent!':'✗ Error';document.getElementById('formStatus').style.color=d.success?'#22c55e':'#ef4444';}catch(err){document.getElementById('formStatus').textContent='✗ Failed';}b.disabled=false;b.textContent='Let\'s Go →';});
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
